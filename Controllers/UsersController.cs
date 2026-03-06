@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using UserManagementAPI.Models;
 
 namespace UserManagementAPI
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize] // Secure all endpoints in this controller
     public class UsersController : ControllerBase
     {
         // In-memory user store
