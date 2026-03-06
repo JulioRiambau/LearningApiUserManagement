@@ -20,7 +20,7 @@ namespace UserManagementAPI.Controllers
 
         // Demo login endpoint
         [HttpPost("login")]
-        public IActionResult Login([FromBody] LoginRequest request)
+        public ActionResult<LoginResponse> Login([FromBody] LoginRequest request)
         {
             // Demo: hardcoded user validation
             if (request.Username == "admin" && request.Password == "password")
@@ -38,7 +38,7 @@ namespace UserManagementAPI.Controllers
                 };
                 var token = tokenHandler.CreateToken(tokenDescriptor);
                 var tokenString = tokenHandler.WriteToken(token);
-                return Ok(new { Token = tokenString });
+                return Ok(new LoginResponse { Token = tokenString });
             }
             return Unauthorized();
         }
