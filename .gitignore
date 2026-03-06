@@ -1,0 +1,20 @@
+# .gitignore for ASP.NET Core Web API
+bin/
+obj/
+*.user
+*.suo
+*.vs/
+appsettings.*.json
+appsettings.json
+UserManagementAPI.http
+Properties/launchSettings.json
+
+# Visual Studio
+.vscode/
+.vs/
+
+# Logs
+*.log
+
+# Other
+.env
